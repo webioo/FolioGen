@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FolioGen - Create Your Professional Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>✨ FolioGen</h1>
+                <p>Create a stunning professional portfolio website in seconds</p>
+                <button id="themeToggle" class="theme-toggle">🌙 Dark Theme</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Form Section -->
+            <section class="form-section">
+                <div class="form-container">
+                    <h2>Your Information</h2>
+                    <form id="portfolioForm">
+                        <!-- Personal Info -->
+                        <fieldset>
+                            <legend>Personal Information</legend>
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Professional Role / Title *</label>
+                                <input type="text" id="role" name="role" placeholder="Full Stack Developer" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">Short Bio *</label>
+                                <textarea id="bio" name="bio" placeholder="A brief description about yourself..." rows="3" required></textarea>
+                            </div>
+                        </fieldset>
+
+                        <!-- Contact Info -->
+                        <fieldset>
+                            <legend>Contact Information</legend>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn URL</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                            </div>
+                            <div class="form-group">
+                                <label for="github">GitHub URL</label>
+                                <input type="url" id="github" name="github" placeholder="https://github.com/johndoe">
+                            </div>
+                        </fieldset>
+
+                        <!-- Skills -->
+                        <fieldset>
+                            <legend>Skills</legend>
+                            <div class="form-group">
+                                <label for="skills">Skills (comma-separated) *</label>
+                                <textarea id="skills" name="skills" placeholder="JavaScript, React, Node.js, CSS, HTML, MongoDB" rows="3" required></textarea>
+                            </div>
+                        </fieldset>
+
+                        <!-- Education -->
+                        <fieldset>
+                            <legend>Education</legend>
+                            <div id="educationContainer">
+                                <div class="dynamic-item">
+                                    <div class="form-group">
+                                        <label>Education Details</label>
+                                        <textarea class="education-input" placeholder="Bachelor of Science in Computer Science, University Name, 2020" rows="2"></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-remove" onclick="removeEducation(this)">✕ Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-add" onclick="addEducation()">+ Add Education</button>
+                        </fieldset>
+
+                        <!-- Work Experience -->
+                        <fieldset>
+                            <legend>Work Experience</legend>
+                            <div id="experienceContainer">
+                                <div class="dynamic-item">
+                                    <div class="form-group">
+                                        <label>Work Experience Details</label>
+                                        <textarea class="experience-input" placeholder="Senior Developer at Tech Company (2021-Present)" rows="3"></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-remove" onclick="removeExperience(this)">✕ Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-add" onclick="addExperience()">+ Add Work Experience</button>
+                        </fieldset>
+
+                        <!-- Projects -->
+                        <fieldset>
+                            <legend>Projects</legend>
+                            <div id="projectsContainer">
+                                <div class="dynamic-item">
+                                    <div class="form-group">
+                                        <label>Project Name</label>
+                                        <input type="text" class="project-name" placeholder="E-commerce Platform">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Project Link (Optional)</label>
+                                        <input type="url" class="project-url" placeholder="https://github.com/username/project">
+                                    </div>
+                                    <button type="button" class="btn btn-remove" onclick="removeProject(this)">✕ Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-add" onclick="addProject()">+ Add Project</button>
+                        </fieldset>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Generate Portfolio</button>
+                            <button type="reset" class="btn btn-secondary">Clear All</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="preview-header">
+                    <h2>Live Preview</h2>
+                    <button id="downloadBtn" class="btn btn-download" style="display: none;">⬇️ Download HTML</button>
+                </div>
+                <div id="portfolioPreview" class="portfolio-preview">
+                    <p class="empty-state">Fill in your information and click "Generate Portfolio" to see your website here.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Made with ❤️ for aspiring developers | FolioGen v1.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
